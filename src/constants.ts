@@ -27,15 +27,16 @@ export const PACKAGE_MANAGER = `pnpm@${PNPM_VERSION}`;
  * Projen auto-populates `devEngines.packageManager` from the configured package
  * manager but hardcodes `onFail: "ignore"`, so a mismatched pnpm version passes
  * silently. Passing this object as the `devEngines` option replaces that
- * auto-populated entry (projen merges the option over its own default), so a
- * pnpm version other than `PNPM_VERSION` is surfaced as a warning rather than
- * going unnoticed — without hard-failing the install.
+ * auto-populated entry (projen merges the option over its own default).
+ *
+ * pnpm reads `onFail` here instead of the `packageManager` field, so any other
+ * pnpm version downloads and runs `PNPM_VERSION` only with `download`.
  */
 export const DEV_ENGINES = {
   packageManager: {
     name: 'pnpm',
     version: PNPM_VERSION,
-    onFail: 'warn',
+    onFail: 'download',
   },
 } as const satisfies javascript.DevEngines;
 

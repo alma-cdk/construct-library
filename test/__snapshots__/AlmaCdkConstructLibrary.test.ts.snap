@@ -2418,7 +2418,7 @@ dist/**/*
     "devEngines": {
       "packageManager": {
         "name": "pnpm",
-        "onFail": "warn",
+        "onFail": "download",
         "version": "12.23.0",
       },
     },

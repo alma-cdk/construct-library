@@ -85,7 +85,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.23.0",
-      "onFail": "warn"
+      "onFail": "download"
     }
   },
   "main": "lib/index.js",
