@@ -73,6 +73,21 @@ test('switches pnpm versions without an onFail value that npm rejects', () => {
   expect(snapshot['pnpm-workspace.yaml']).toContain('pmOnFail: download');
 });
 
+test('release tasks run commit-and-tag-version from node_modules, not npx', () => {
+  const snapshot = synthProject();
+  const tasks = snapshot['.projen/tasks.json'] as {
+    tasks: Record<string, { env?: Record<string, string> }>;
+  };
+  const packageJson = snapshot['package.json'] as {
+    devDependencies: Record<string, string>;
+  };
+
+  for (const task of Object.values(tasks.tasks)) {
+    expect(task.env?.BUMP_PACKAGE).toBeUndefined();
+  }
+  expect(packageJson.devDependencies['commit-and-tag-version']).toBeDefined();
+});
+
 test('.npmrc rejects an older pnpm that would not switch to the pinned version', () => {
   const snapshot = synthProject();
 

@@ -12,6 +12,7 @@ import {
 import { NodeConfig } from './NodeConfig';
 import { buildPnpmWorkspaceYamlOptions } from './pnpmWorkspaceSettings';
 import { buildReleaseBranches } from './releaseBranches';
+import { removeBumpPackageEnv } from './removeBumpPackageEnv';
 import {
   almaCdkConstructLibraryOptionsSchema,
   type AlmaCdkConstructLibraryOptions,
@@ -155,5 +156,7 @@ export class AlmaCdkConstructLibrary extends awscdk.AwsCdkConstructLibrary {
     new NodeConfig(this, {
       workflowNodeVersion: validatedOptions.workflowNodeVersion,
     });
+
+    removeBumpPackageEnv(this);
   }
 }
