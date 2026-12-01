@@ -2418,7 +2418,7 @@ dist/**/*
     "devEngines": {
       "packageManager": {
         "name": "pnpm",
-        "onFail": "download",
+        "onFail": "warn",
         "version": "12.23.0",
       },
     },
@@ -2566,6 +2566,7 @@ allowBuilds:
   "@parcel/watcher": false
 blockExoticSubdeps: true
 trustPolicyIgnoreAfter: 20160
+pmOnFail: download
 ",
   "projenrc/tsconfig.json": {
     "compilerOptions": {

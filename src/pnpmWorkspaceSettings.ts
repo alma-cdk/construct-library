@@ -1,4 +1,4 @@
-import type { javascript } from 'projen';
+import { javascript } from 'projen';
 import { daysToMinutes } from './daysToMinutes';
 import { PnpmWorkspaceSpecification } from './pnpm-workspace-schema';
 
@@ -81,12 +81,18 @@ const DEFAULT_PNPM_SETTINGS: PnpmWorkspaceSpecification = {
  * The two schemas describe the same pnpm YAML, but are generated separately
  * (ours from pnpm's JSON schema, projen's from its own), so the enum-typed
  * fields need a cast.
+ *
+ * `pmOnFail` is set outside our schema, which does not have it yet. See
+ * `DEV_ENGINES` for why it is not `onFail` in package.json.
  */
 export function buildPnpmWorkspaceYamlOptions(
   pnpmSettings?: PnpmWorkspaceSpecification,
 ): javascript.PnpmWorkspaceYamlOptions {
-  return mergePnpmSettings(
-    DEFAULT_PNPM_SETTINGS,
-    pnpmSettings,
-  ) as javascript.PnpmWorkspaceYamlOptions;
+  return {
+    ...(mergePnpmSettings(
+      DEFAULT_PNPM_SETTINGS,
+      pnpmSettings,
+    ) as javascript.PnpmWorkspaceYamlOptions),
+    pmOnFail: javascript.PnpmWorkspaceYamlSchemaPmOnFail.DOWNLOAD,
+  };
 }

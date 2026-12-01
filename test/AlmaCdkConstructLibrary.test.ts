@@ -61,6 +61,18 @@ test('pins the same pnpm version for local runs and CI workflows', () => {
   );
 });
 
+test('switches pnpm versions without an onFail value that npm rejects', () => {
+  const snapshot = synthProject();
+  const packageJson = snapshot['package.json'] as {
+    devEngines: { packageManager: { onFail: string } };
+  };
+
+  expect(['ignore', 'warn', 'error']).toContain(
+    packageJson.devEngines.packageManager.onFail,
+  );
+  expect(snapshot['pnpm-workspace.yaml']).toContain('pmOnFail: download');
+});
+
 test('.npmrc rejects an older pnpm that would not switch to the pinned version', () => {
   const snapshot = synthProject();
 
