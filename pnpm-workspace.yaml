@@ -24,3 +24,4 @@ allowBuilds:
   "@parcel/watcher": false
 blockExoticSubdeps: true
 trustPolicyIgnoreAfter: 20160
+pmOnFail: download

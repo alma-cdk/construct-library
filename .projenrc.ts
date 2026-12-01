@@ -13,6 +13,7 @@ import {
 } from './src/constants';
 import { NodeConfig } from './src/NodeConfig';
 import { buildPnpmWorkspaceYamlOptions } from './src/pnpmWorkspaceSettings';
+import { removeBumpPackageEnv } from './src/removeBumpPackageEnv';
 
 const project = new cdk.JsiiProject({
   stability: cdk.Stability.STABLE,
@@ -93,6 +94,8 @@ project.addTask('format', {
 new NodeConfig(project, {
   workflowNodeVersion: NODEJS_WORKFLOW_VERSION,
 });
+
+removeBumpPackageEnv(project);
 
 project.addTask('generate:pnpm-workspace-types', {
   description:

@@ -29,14 +29,15 @@ export const PACKAGE_MANAGER = `pnpm@${PNPM_VERSION}`;
  * silently. Passing this object as the `devEngines` option replaces that
  * auto-populated entry (projen merges the option over its own default).
  *
- * pnpm reads `onFail` here instead of the `packageManager` field, so any other
- * pnpm version downloads and runs `PNPM_VERSION` only with `download`.
+ * npm reads this field too and fails on `onFail: "download"`, which breaks the
+ * `npx` calls in projen's release task. `pmOnFail` in `pnpm-workspace.yaml`
+ * makes pnpm switch to `PNPM_VERSION` instead.
  */
 export const DEV_ENGINES = {
   packageManager: {
     name: 'pnpm',
     version: PNPM_VERSION,
-    onFail: 'download',
+    onFail: 'warn',
   },
 } as const satisfies javascript.DevEngines;
 
